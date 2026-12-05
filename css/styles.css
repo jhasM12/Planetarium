@@ -1,0 +1,377 @@
+/* Planetarium — styles.css
+   One shared stylesheet for all 5 pages.
+   Fonts: Playfair Display (headings) + Inter (body) */
+
+:root {
+  --space-void: #02050b;
+  --laser-cyan: #f054e3;
+  --laser-green: #00ff73;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  background-color: var(--space-void);
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Starfield canvas: full screen, behind everything */
+#sky-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+}
+
+/* Hero content — title at the top, centered left-to-right */
+main {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 5rem 1.5rem 1.5rem;
+  text-align: center;
+  user-select: none;
+}
+
+/* Laser Text Glow — one soft layer only, so it stays readable */
+.laser-glow-text {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0;
+  text-shadow: 0 0 12px rgba(232, 57, 255, 0.856);
+}
+
+/* Live pulse dot */
+.vivid-pulse-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.vivid-core-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #00ff73;
+  box-shadow: 0 0 12px #00ff73, 0 0 24px #00f0ff;
+}
+
+.vivid-ripple-1,
+.vivid-ripple-2 {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  border: 1.5px solid #00ff73;
+  animation: ripple 2.4s cubic-bezier(0.1, 0.4, 0.2, 1) infinite;
+}
+
+.vivid-ripple-2 {
+  animation-delay: 1.2s;
+  border-color: #00f0ff;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(3.6);
+    opacity: 0;
+  }
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  gap: 0.875rem;
+}
+
+.subtitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(165, 243, 252, 0.7);
+}
+
+.subtitle .dot {
+  color: #00ff73;
+}
+
+.subtitle .buffalo-state {
+  color: var(--laser-cyan);
+  font-weight: 600;
+}
+
+/* Larger screens — title gets bigger, never smaller */
+@media (min-width: 640px) {
+  .laser-glow-text {
+    font-size: 2.5rem;
+  }
+
+  .subtitle {
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .laser-glow-text {
+    font-size: 3rem;
+  }
+}
+
+/* Navigation */
+header {
+  position: relative;
+  z-index: 20;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+}
+
+nav .logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #fff;
+}
+
+nav ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+nav ul a:hover {
+  color: var(--laser-cyan);
+}
+
+nav ul a.active {
+  color: var(--laser-cyan);
+  font-weight: 600;
+}
+
+.hero-subtitle {
+  color: #e8e8f5;
+  font-size: 1.25rem;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.cards {
+  max-width: 1100px;
+  margin: 4rem auto;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+.cards h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #ffffff;
+}
+
+.card {
+  background: #141428;
+  border: 1px solid #f054e3;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.card h3 {
+  color: #f054e3;
+  margin-top: 0;
+}
+
+.card p {
+  color: #ffffff;
+}
+
+.hero-buttons {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.btn {
+  padding: 0.8rem 1.8rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn-primary {
+  background: #f054e3;
+  color: #ffffff;
+}
+
+.btn-secondary {
+  border: 2px solid #f054e3;
+  color: #f054e3;
+}
+
+.card:nth-child(2) h3 { color: #4da6ff; }
+.card:nth-child(3) h3 { color: #4dff88; }
+.card:nth-child(4) h3 { color: #ffd24d; }
+
+@media (min-width: 800px) {
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .cards h2 {
+    grid-column: 1 / -1;
+  }
+}
+
+.visit {
+  max-width: 800px;
+  margin: 4rem auto;
+  padding: 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, #1a1a3a, #2a0a2e);
+  box-shadow: 0 0 25px rgba(240, 84, 227, 0.25);
+  transition: transform 0.3s;
+  border: 1px solid #f054e3;
+  border-radius: 12px;
+}
+
+.visit ul {
+  list-style: none;
+  padding: 0;
+}
+
+.visit li {
+  color: #ffffff;
+  margin: 0.5rem 0;
+}
+
+.visit h2 {
+  color: #ffffff;
+}
+
+.visit p {
+  color: #ffffff;
+}
+
+.visit:hover {
+  transform: translateY(-4px);
+}
+
+#form-message {
+  background: #f054e3;
+  color: #ffffff;
+  padding: 1rem;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: bold;
+  margin-top: 1rem;
+}
+
+#form-message:empty {
+  display: none;
+}
+
+/* --------------------CSS for why_buffalo_state page---------------------------- */
+
+.why-page {
+  background: linear-gradient(180deg, #0a0a1a, #1a0a2e);
+  min-height: 100vh;
+}
+
+.why-page h1 {
+  color: #ffffff;
+  text-align: center;
+}
+
+.why-page nav a {
+  color: #ffffff;
+  text-decoration: none;
+  margin-right: 1.5rem;
+}
+
+.why-page nav a:hover {
+  color: #f054e3;
+}
+
+/* CSS for Gallery */
+
+.gallery {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.gallery h2 {
+  color: #ffffff;
+  text-align: center;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.gallery img { width: 100%; height: 260px; object-fit: cover; border-radius: 12px; border: 1px solid #f054e3; }
+.gallery video { width: 100%; height: 260px; object-fit: cover; border-radius: 12px; border: 1px solid #f054e3; }
+.gallery figcaption {
+  color: #ffffff;
+  text-align: center;
+  margin-top: 0.5rem;
+}

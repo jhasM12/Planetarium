@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book a Visit | Whitworth Ferguson Planetarium</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="why-page">
+    <header>
+      <nav>
+        <a href="index.html">WFP • Buffalo State</a>
+        <a href="index.html">Home</a>
+        <a href="why_buffalo_state.html">Why Buffalo State</a>
+        <a href="show_schedule.html">Shows &amp; Schedule</a>
+        <a href="book_visit.html">Book a Visit</a>
+        <a href="tickets.html">Tickets</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Book a Visit</h1>
+      <p class="hero-subtitle">
+        Private visits for schools, scouts, and celebrations.
+      </p>
+
+      <section class="cards">
+        <h2>Who Can Book?</h2>
+        <div class="card">
+          <h3>Schools</h3>
+          <p>Field trips and class visits under the dome.</p>
+        </div>
+        <div class="card">
+          <h3>Scouts</h3>
+          <p>Scout groups and youth programs.</p>
+        </div>
+        <div class="card">
+          <h3>Celebrations</h3>
+          <p>Birthdays and special celebrations in the planetarium.</p>
+        </div>
+      </section>
+
+      <section class="visit">
+        <h2>Request a Visit</h2>
+        <form id="visit-form">
+          <p>
+            <label>Name<br /><input type="text" name="name" /></label>
+          </p>
+          <p>
+            <label>Email<br /><input type="email" name="email" /></label>
+          </p>
+          <p>
+            <label
+              >Group type<br />
+              <select name="group">
+                <option>School</option>
+                <option>Scouts</option>
+                <option>Celebration</option>
+                <option>Other</option>
+              </select>
+            </label>
+          </p>
+          <p>
+            <label>Preferred date<br /><input type="date" name="date" /></label>
+          </p>
+          <p>
+            <label
+              >Number of people<br /><input
+                type="number"
+                name="people"
+                min="1"
+                max="48"
+            /></label>
+          </p>
+          <p>
+            <label
+              >Message<br /><textarea name="message" rows="4"></textarea>
+            </label>
+          </p>
+          <button class="btn btn-primary" type="submit">Send Request</button>
+        </form>
+        <p id="form-message"></p>
+        <ul>
+          <li>Programs last about 1 hour.</li>
+          <li>Please arrive 5 minutes early.</li>
+          <li>Children under 5 are not permitted.</li>
+          <li>The dome seats 48 people.</li>
+        </ul>
+        <p>
+          Science and Mathematics Complex, 1300 Elmwood Ave, Buffalo, NY
+          14222<br />
+          Phone: (716) 878-6731
+        </p>
+        <p>
+          Just want a regular ticket? <a href="tickets.html">Get Tickets</a>
+        </p>
+      </section>
+    </main>
+  </body>
+  <script>
+    document
+      .getElementById("visit-form")
+      .addEventListener("submit", function (event) {
+        event.preventDefault();
+        document.getElementById("form-message").textContent =
+          "Thank you! We will contact you soon to confirm your visit.";
+        this.reset();
+      });
+  </script>
+</html>

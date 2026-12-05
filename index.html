@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buffalo State Planetarium • Laser System Active</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="index.html" class="logo">WFP • Buffalo State</a>
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="why_buffalo_state.html">Why Buffalo State</a></li>
+          <li><a href="show_schedule.html">Shows &amp; Schedule</a></li>
+          <li><a href="book_visit.html">Book a Visit</a></li>
+          <li><a href="tickets.html">Tickets</a></li>
+        </ul>
+      </nav>
+    </header>
+    <!-- Twinkling & Interactive Dome Starfield Canvas -->
+    <canvas id="sky-canvas"></canvas>
+
+    <main>
+      <div class="status-row">
+        <h1 class="laser-glow-text">Fly Through the Night Sky</h1>
+      </div>
+      <p class="hero-subtitle">Look up. The sky is closer than you think.</p>
+
+      <div class="hero-buttons">
+        <a class="btn btn-primary" href="tickets.html">Get Tickets</a>
+        <a class="btn btn-secondary" href="show_schedule.html">See Shows</a>
+      </div>
+
+      <section class="cards">
+        <h2>What You Can Experience</h2>
+
+        <article class="card">
+          <h3>Night Sky Tours</h3>
+          <p>
+            Live presenter-led tours through stars, planets, and galaxies under
+            the 35-foot dome.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Laser Music Experiences</h3>
+          <p>
+            Music and laser light fill the dome for a different kind of night
+            under the stars.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Young Explorers</h3>
+          <p>
+            Programs designed just for young explorers make the cosmos
+            approachable at any age.
+          </p>
+        </article>
+      </section>
+
+      <section class="visit">
+        <h2>Plan Your Visit</h2>
+        <p>Public programs most Friday and Saturday nights.</p>
+        <ul>
+          <li><strong>Adults:</strong> $8</li>
+          <li><strong>Under 18 and over 65:</strong> $6</li>
+          <li><strong>Buffalo State students:</strong> Free with ID</li>
+        </ul>
+        <p>
+          Located in the Science and Mathematics Complex, 1300 Elmwood Ave,
+          Buffalo, NY. Arrive 5 minutes early — programs last about 1 hour.
+        </p>
+        <a class="btn btn-primary" href="book_visit.html">Book a Visit</a>
+      </section>
+
+
+
+    <!-- Starfield + laser sweep -->
+    <script src="js/starfield.js"></script>
+  </body>
+</html>
