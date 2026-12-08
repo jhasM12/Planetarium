@@ -31,6 +31,7 @@ h1, h2, h3 {
   height: 100%;
   display: block;
   z-index: 0;
+  pointer-events: none;
 }
 
 /* Hero content — title at the top, centered left-to-right */
@@ -309,6 +310,10 @@ nav ul a.active {
   color: #ffffff;
 }
 
+.visit a {
+  color: #f054e3;
+}
+
 .visit:hover {
   transform: translateY(-4px);
 }
@@ -374,4 +379,234 @@ nav ul a.active {
   color: #ffffff;
   text-align: center;
   margin-top: 0.5rem;
+}
+
+/* Directions */
+.visit-directions {
+  background: #2b1b3d;
+  border: 1px solid #f054e3;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  text-align: center;
+  color: #ffffff;
+}
+
+.visit-directions h2 {
+  color: #ffffff;
+  font-family: "Playfair Display", serif;
+}
+
+.visit-directions p {
+  color: #f5f0ff;
+}
+
+.visit-directions .btn {
+  display: inline-block;
+  background: #e85ecf;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  margin: 0.5rem 0.5rem 0 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.visit-directions .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Make the form look like a real form */
+.visit form {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.visit form p {
+  margin-bottom: 1rem;
+}
+
+.visit label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  text-align: left;
+}
+
+.visit input,
+.visit select,
+.visit textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: #ffffff;
+  color: #222222;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.visit button {
+  display: block;
+  margin: 1.2rem auto 0;
+}
+
+#rocket {
+  position: fixed;
+  left: -80px;
+  bottom: 20%;
+  font-size: 3rem;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+#rocket.fly {
+  animation: rocketFly 2s ease-in forwards;
+}
+
+@keyframes rocketFly {
+  0% { opacity: 1; transform: translate(0, 0); }
+  100% { opacity: 1; transform: translate(110vw, -40vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #rocket.fly { animation: none; }
+}
+
+.faq details {
+  background: #2b1b3d;
+  border: 1px solid #f054e3;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.faq details:hover {
+  transform: translateY(-2px);
+}
+
+.faq summary {
+  font-weight: 700;
+  color: #ffffff;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: " +";
+  float: right;
+  color: #f054e3;
+}
+
+.faq details[open ] summary::after {
+  content: " −";
+}
+
+.faq details p {
+  margin-top: 0.5rem;
+  color: #f5f0ff;
+}
+
+.ticket-prices h2 {
+  color: #ffffff;
+  text-align: center;
+}
+
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  max-width: 700px;
+  margin: 0 auto 2rem;
+}
+
+.price-card {
+  background: #2b1b3d;
+  border: 1px solid #f054e3;
+  border-radius: 16px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.price-card:hover {
+  transform: translateY(-4px);
+}
+
+.price-card h3 {
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #f054e3;
+  margin: 0.5rem 0;
+}
+
+main .faq h2 {
+  color: #ffffff !important;
+  text-align: center;
+}
+
+.good-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  max-width: 700px;
+  margin: 1.5rem auto;
+}
+
+.good-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(240, 84, 227, 0.4);
+  border-radius: 14px;
+  padding: 1.2rem 0.75rem;
+  text-align: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.good-card:hover {
+  transform: translateY(-4px);
+  border-color: #f054e3;
+}
+
+.good-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.good-card p {
+  color: #ffffff;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 600px) {
+  .good-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tighten the big empty gaps between sections */
+main section {
+  margin-bottom: 2rem;
+}
+
+.btn,
+.btn-primary,
+.visit .btn-primary {
+  color: #ffffff !important;
 }

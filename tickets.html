@@ -3,10 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Get Tickets | Whitworth Ferguson Planetarium</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body class="why-page">
+    <canvas id="sky-canvas"></canvas>
     <header>
       <nav>
         <a href="index.html">WFP • Buffalo State</a>
@@ -28,29 +29,41 @@
         <h2>Ticket Prices</h2>
         <div class="card">
           <h3>Adult</h3>
-          <p>$8</p>
+          <p class="price">$8</p>
           <p>General admission, ages 18 to 64.</p>
         </div>
         <div class="card">
           <h3>Youth &amp; Senior</h3>
-          <p>$6</p>
+          <p class="price">$6</p>
           <p>Under 18, and over 65.</p>
         </div>
         <div class="card">
           <h3>Buffalo State Student</h3>
-          <p>Free</p>
+          <p class="price">Free</p>
           <p>With a valid Buffalo State student ID.</p>
         </div>
       </section>
 
       <section class="visit">
         <h2>Good to Know Before You Go</h2>
-        <ul>
-          <li>Programs last about 1 hour.</li>
-          <li>Please arrive 5 minutes early.</li>
-          <li>Children under 5 are not permitted.</li>
-          <li>Tickets are sold on Eventbrite.</li>
-        </ul>
+        <div class="good-grid">
+          <div class="good-card">
+            <span class="good-icon">⏱️</span>
+            <p>Programs last<br />about 1 hour.</p>
+          </div>
+          <div class="good-card">
+            <span class="good-icon">🕔</span>
+            <p>Please arrive<br />5 minutes early.</p>
+          </div>
+          <div class="good-card">
+            <span class="good-icon">👶</span>
+            <p>Children under 5<br />are not permitted.</p>
+          </div>
+          <div class="good-card">
+            <span class="good-icon">🎟️</span>
+            <p>Tickets are sold<br />on Eventbrite.</p>
+          </div>
+        </div>
         <a
           class="btn btn-primary"
           href="https://wfplanetarium.eventbrite.com"
@@ -63,32 +76,40 @@
         </p>
       </section>
 
-      <section class="visit">
+      <section class="faq">
         <h2>Frequently Asked Questions</h2>
-        <ul>
-          <li>
-            <strong>When are public programs?</strong> Most Friday and Saturday
-            nights.
-          </li>
-          <li><strong>How long is a program?</strong> About 1 hour.</li>
-          <li>
-            <strong>When should I arrive?</strong> Please arrive 5 minutes
-            early.
-          </li>
-          <li>
-            <strong>Can I bring young children?</strong> Children under 5 are
-            not permitted.
-          </li>
-          <li>
-            <strong>Where do I buy tickets?</strong> On Eventbrite — see the
-            button above.
-          </li>
-          <li>
-            <strong>How many seats are there?</strong> The dome seats 48, so
-            book early.
-          </li>
-        </ul>
+
+        <details>
+          <summary>When are public programs?</summary>
+          <p>Most Friday and Saturday nights.</p>
+        </details>
+
+        <details>
+          <summary>How long is a program?</summary>
+          <p>About 1 hour.</p>
+        </details>
+
+        <details>
+          <summary>When should I arrive?</summary>
+          <p>Please arrive 5 minutes early.</p>
+        </details>
+
+        <details>
+          <summary>Can I bring young children?</summary>
+          <p>Children under 5 are not permitted.</p>
+        </details>
+
+        <details>
+          <summary>Where do I buy tickets?</summary>
+          <p>On Eventbrite — see the button above.</p>
+        </details>
+
+        <details>
+          <summary>How many seats are there?</summary>
+          <p>The dome seats 48, so book early.</p>
+        </details>
       </section>
     </main>
+    <script src="js/starfield.js"></script>
   </body>
 </html>

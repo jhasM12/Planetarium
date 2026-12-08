@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body class="why-page">
+    <canvas id="sky-canvas"></canvas>
     <header>
       <nav>
         <a href="index.html">WFP • Buffalo State</a>
@@ -44,10 +45,30 @@
         <h2>Request a Visit</h2>
         <form id="visit-form">
           <p>
-            <label>Name<br /><input type="text" name="name" /></label>
+            <label
+              >Name<br /><input
+                type="text"
+                name="name"
+                placeholder="Your full name"
+                required
+            /></label>
           </p>
           <p>
-            <label>Email<br /><input type="email" name="email" /></label>
+            <label
+              >Email<br /><input
+                type="email"
+                name="email"
+                placeholder="you@school.edu"
+                required
+            /></label>
+          </p>
+          <p>
+            <label
+              >Phone (optional)<br /><input
+                type="tel"
+                name="phone"
+                placeholder="(716) 555-0100"
+            /></label>
           </p>
           <p>
             <label
@@ -70,16 +91,22 @@
                 name="people"
                 min="1"
                 max="48"
+                placeholder="e.g. 25"
             /></label>
           </p>
           <p>
             <label
-              >Message<br /><textarea name="message" rows="4"></textarea>
+              >Message<br /><textarea
+                name="message"
+                rows="4"
+                placeholder="Tell us about your group and what you would like to see."
+              ></textarea>
             </label>
           </p>
           <button class="btn btn-primary" type="submit">Send Request</button>
         </form>
         <p id="form-message"></p>
+        <div id="rocket" aria-hidden="true">🚀</div>
         <ul>
           <li>Programs last about 1 hour.</li>
           <li>Please arrive 5 minutes early.</li>
@@ -95,16 +122,57 @@
           Just want a regular ticket? <a href="tickets.html">Get Tickets</a>
         </p>
       </section>
+      <section class="visit-directions">
+        <h2>How to Get There</h2>
+        <p>
+          The Whitworth Ferguson Planetarium is in the Science and Mathematics
+          Complex, 1300 Elmwood Avenue, Buffalo, NY 14222.
+        </p>
+        <p>
+          <a
+            href="https://www.google.com/maps/dir/?api=1&destination=Buffalo+State+University+Science+and+Mathematics+Complex%2C+1300+Elmwood+Ave%2C+Buffalo%2C+NY+14222"
+            target="_blank"
+            rel="noopener"
+            class="btn"
+          >
+            Get Directions on Google Maps
+          </a>
+          <a
+            href="https://maps.apple.com/?daddr=Science+and+Mathematics+Complex,+1300+Elmwood+Ave,+Buffalo,+NY+14222"
+            target="_blank"
+            rel="noopener"
+            class="btn"
+          >
+            Get Directions on Apple Maps
+          </a>
+        </p>
+        <p>
+          Parking is in Lot I-37. Arrive at least 5 minutes early — shows start
+          on time.
+        </p>
+      </section>
     </main>
+    <script src="js/starfield.js"></script>
+    <script>
+      document
+        .getElementById("visit-form")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          if (!this.checkValidity()) {
+            this.reportValidity();
+            return;
+          }
+
+          var rocket = document.getElementById("rocket");
+          rocket.classList.remove("fly");
+          void rocket.offsetWidth;
+          rocket.classList.add("fly");
+
+          document.getElementById("form-message").textContent =
+            "Thank you! We will contact you soon to confirm your visit.";
+          this.reset();
+        });
+    </script>
   </body>
-  <script>
-    document
-      .getElementById("visit-form")
-      .addEventListener("submit", function (event) {
-        event.preventDefault();
-        document.getElementById("form-message").textContent =
-          "Thank you! We will contact you soon to confirm your visit.";
-        this.reset();
-      });
-  </script>
 </html>
